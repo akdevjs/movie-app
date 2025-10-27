@@ -1,35 +1,121 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import { router, Tabs } from "expo-router";
+import React from "react";
+import { Text, View } from "react-native";
+import HomeIcon from "../../assets/icons/HomeIcon";
+import MediaLibraryIcon from "../../assets/icons/MediaLibraryIcon";
+import MenuIcon from "../../assets/icons/MenuIcon";
+import WatchIcon from "../../assets/icons/WatchIcon";
+import SearchBarHeader from "../../components/SearchBarHeader";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+const TabBarIcon = ({
+  icon,
+  focused,
+  title,
+}: {
+  icon: React.ReactNode;
+  focused: boolean;
+  title: string;
+}) => {
+  return (
+    <View className="items-center justify-center flex-col gap-2 w-16 h-fit">
+      {icon}
+      <Text
+        className={`text-[0.625rem] whitespace-nowrap ${focused ? "text-white" : "text-primary-gray"}`}
+      >
+        {title}
+      </Text>
+    </View>
+  );
+};
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+const _Layout = () => {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+        tabBarShowLabel: false,
+        tabBarItemStyle: {
+          width: "100%",
+          height: "100%",
+          paddingVertical: 0,
+          paddingHorizontal: 0,
+          marginTop: 17,
+        },
+        tabBarStyle: {
+          backgroundColor: "#2E2739",
+          borderWidth: 2,
+          height: 75,
+          alignItems: "center",
+          justifyContent: "center",
+          borderRadius: 27,
+        },
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: "Home",
+          headerShown: true,
+          header: () => (
+            <SearchBarHeader
+              title="Home"
+              onPress={() => router.push("/search")}
+            />
+          ),
+          tabBarIcon: ({ focused }) => (
+            <TabBarIcon
+              icon={<HomeIcon active={focused} />}
+              focused={focused}
+              title="Dashboard"
+            />
+          ),
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="watch"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: "Watch",
+          headerShown: false,
+
+          tabBarIcon: ({ focused }) => (
+            <TabBarIcon
+              icon={<WatchIcon active={focused} />}
+              focused={focused}
+              title="Watch"
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="saved"
+        options={{
+          title: "Saved",
+          headerShown: false,
+          tabBarIcon: ({ focused }) => (
+            <TabBarIcon
+              icon={<MediaLibraryIcon active={focused} />}
+              focused={focused}
+              title="Media Library"
+            />
+          ),
+        }}
+      />
+
+      <Tabs.Screen
+        name="more"
+        options={{
+          title: "More",
+          headerShown: false,
+          tabBarIcon: ({ focused }) => (
+            <TabBarIcon
+              icon={<MenuIcon active={focused} />}
+              focused={focused}
+              title="More"
+            />
+          ),
         }}
       />
     </Tabs>
   );
-}
+};
+
+export default _Layout;
